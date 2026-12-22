@@ -1,0 +1,40 @@
+# Security disclosures
+
+> **QYRON is experimental and unaudited.** No component has had an independent audit or review: not the QYRON contracts, not the vendored ML-DSA-44 verifier, and not `@noble/post-quantum`. Use only amounts you can afford to lose.
+
+## What the design maintains
+
+- Owner withdrawals and allowance changes require **both** an ECDSA (EIP-712) signature and an ML-DSA-44 signature verified on-chain. No admin, developer, backend or recovery path bypasses either.
+- Owner private keys and the ML-DSA-44 seed are generated and used on the owner's device. They are never sent to QYRON. Backups are encrypted (Argon2id + AES-256-GCM) and never uploaded by QYRON.
+- Agents can spend only within a dual-signed allowance, and owners or guardians can freeze or revoke at any time.
+
+## What it does not protect against
+
+- **Unaudited code.** A verifier bug could accept a forged ML-DSA-44 signature (the ECDSA signature would still be required) or reject valid ones and block withdrawals.
+- **Key loss.** Losing the ML-DSA-44 seed and its backup, or the owner wallet key, permanently locks owner withdrawals.
+- **Key provenance.** The chain cannot prove that a public key came from honest key generation. A crafted key weakens only its own Treasury.
+- **Caps are not loss caps.** The 0.001 ETH cap limits normal deposits only. ETH can be force-sent above it.
+- **Compromised wallet or device.** A compromised device or a wallet that shows misleading prompts defeats page-level controls. Always check the wallet's EIP-712 prompt.
+- **Not "quantum-proof".** ML-DSA-44 is a NIST-standardized post-quantum scheme (FIPS 204, category 2). The owner wallet's ECDSA key, the chain itself and the agent's ECDSA key remain classical.
+- **JavaScript limits.** Client-side code cannot guarantee constant-time execution or erasure of secrets.
+
+## Wallet compatibility and Option B
+
+Treasury+ transactions use one of two routes. The application chooses based on what the wallet supports.
+
+**Option A, strict (preferred).**
+- The wallet returns the exact signed transaction.
+- The application checks it against the reviewed transaction before broadcasting once.
+- The sender must be a standard account, with no account code.
+
+**Option B, wallet-sent (fallback, explicit consent per transaction).**
+- Used when the wallet cannot return raw signed transactions, or when the account is already delegated to the pinned MetaMask EIP-7702 smart-account code. The wallet builds, signs and sends the transaction (`eth_sendTransaction`).
+- QYRON can verify it **only after it is mined**. The wallet could rewrite the transaction before broadcast.
+- An EIP-7702 delegation applies to the **whole account**. Signatures you give to any other site can act through it, and the 0.001 ETH Treasury cap does not limit that exposure. It extends to every asset the account holds.
+- There is no automatic retry or reversal. An unresolved transaction locks Treasury+ actions for that wallet until the owner signs a Recover. Recover is refused while an EIP-7702 delegation is active: switch the account back to a regular account first (in MetaMask, "Switch back to regular account").
+
+**Refused:** unknown EIP-7702 delegations, and wallets that alter a signed probe transaction.
+
+## Reporting a vulnerability
+
+Please report privately through GitHub's **private vulnerability reporting** on the affected repository. Do not open a public issue, and never include real private keys or seeds.
