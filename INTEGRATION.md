@@ -1,6 +1,6 @@
 # Integration guide
 
-QYRON does not yet ship a public SDK or a public MCP server. This guide shows what you can do today with standard Ethereum tooling (Foundry `cast`, viem, ethers) and the open-source repositories.
+QYRON does not yet ship a public SDK. Its hosted MCP endpoint works only for agents that an owner has connected at https://qyronpq.xyz/agents. This guide shows what you can do today with standard Ethereum tooling (Foundry `cast`, viem, ethers) and the open-source repositories.
 
 - Network: Robinhood Chain mainnet, chain ID **4663**
 - Public RPC: `https://rpc.mainnet.chain.robinhood.com`
@@ -59,6 +59,17 @@ The supported path is the QYRON web application at https://qyronpq.xyz, which ke
 
 Single-signature owner actions are ordinary transactions from the owner address: `depositETH()` (payable), `freeze()` and `revokeAllowance(uint256)`.
 
-## 5. Not available publicly
+## 5. Check an agent's post-quantum credential
 
-The QYRON gateway (Guard, Sentinel, Radar, MCP agent interface, paper trading) is a hosted, experimental service. Its source and APIs are not published, and they may change without notice.
+One free, read-only call answers yes, no or unknown for any ERC-8004 agent:
+
+```sh
+curl -s https://api.qyronpq.xyz/public/passport/check \
+  -H 'content-type: application/json' -d '{"agent": 28777}'
+```
+
+Never treat `unknown` as `no`. The answer is not a trust score and does not approve a payment. Fields, limits and a way to check without QYRON's servers: [AGENT_PASSPORT.md](AGENT_PASSPORT.md).
+
+## 6. Not available publicly
+
+The QYRON gateway (Guard, Sentinel, Radar, MCP agent interface, paper trading, swap proposals) is a hosted, experimental service. Its source is not published. Apart from the passport check above, its APIs are not documented. All of it may change without notice.

@@ -13,6 +13,7 @@ Website: https://qyronpq.xyz
 | [STATUS.md](STATUS.md) | What is live, experimental, simulated and planned |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | System overview: owner, agent, contracts, verifier |
 | [TREASURY_PLUS.md](TREASURY_PLUS.md) | Treasury+ in detail: authority model, allowances, lifecycle |
+| [AGENT_PASSPORT.md](AGENT_PASSPORT.md) | Post-quantum credentials for ERC-8004 agents: what they show and how to check one |
 | [INTEGRATION.md](INTEGRATION.md) | Verifying deployments and reading or using Treasury+ from your own tools |
 | [SECURITY_DISCLOSURES.md](SECURITY_DISCLOSURES.md) | Risks, wallet compatibility, Option B, known limitations |
 | [ROADMAP.md](ROADMAP.md) | Milestones and what is deliberately not available yet |
@@ -20,7 +21,7 @@ Website: https://qyronpq.xyz
 
 Source code: [`qyron-contracts`](https://github.com/Qyron-Post-Quantum/qyron-contracts) (Solidity) and [`qyron-crypto`](https://github.com/Qyron-Post-Quantum/qyron-crypto) (TypeScript ML-DSA-44 engine). The web application, gateway and operating infrastructure are not open source.
 
-Release references: production commit `451b3aa`, documentation checkpoint `b5c8c1f` (QYRON's private development repository).
+Release references: production commit `6f291f4`, documentation checkpoint `dca9995` (QYRON's private development repository).
 
 ## License
 
