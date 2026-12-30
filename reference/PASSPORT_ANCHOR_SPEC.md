@@ -1,6 +1,6 @@
 # Passport Anchor specification
 
-Record format version 1, resolver version 1. Deployed on chain 4663 on 2026-12-29. **Experimental, unaudited, not independently reviewed.** Overview: [../AGENT_PASSPORT.md](../AGENT_PASSPORT.md).
+Record format version 1, resolver version 2. Deployed on chain 4663 on 2026-12-29. **Experimental, unaudited, not independently reviewed.** Overview: [../AGENT_PASSPORT.md](../AGENT_PASSPORT.md).
 
 Code: `src/passport/QyronPassportAnchor.sol` in `qyron-contracts`; `src/passport/` in `qyron-crypto`.
 
@@ -38,6 +38,7 @@ Both signatures are ML-DSA-44, pure mode, empty context, over the 32-byte hash `
 | 10 `RESET_REQUEST` | owner | new key | Starts a new lineage after 30 days, for example after key loss |
 | 11 `RESET_CANCEL` | relay | active key | Cancels a pending reset |
 | 12 `RESET_CONTEST` | relay | active key | Records an objection. Also possible after `REVOKE` |
+| 13 `PAYMENT` | owner | active key | Names one address to pay on this chain, for at most 90 days (rule 10) |
 
 A credential is valid for at most 365 days.
 
@@ -52,6 +53,7 @@ A credential is valid for at most 365 days.
 7. A reset credential stays marked as reset, and as contested if the old key objected.
 8. Anything missing, inconsistent or over a limit gives `UNVERIFIABLE`, never `ACTIVE`. A failed read is never reported as "not found".
 9. The identity registry is upgradeable. The resolver pins its reviewed implementation, and any other implementation gives `UNVERIFIABLE`.
+10. `PAYMENT` (resolver version 2): `successor` is the address, `target` is the ID of the previous accepted `PAYMENT` or zero, `successorWallet` is zero and `rawPk` is empty. It is accepted only while the credential is `ACTIVE`, and its expiry is not after the key's own. It counts while the credential is `ACTIVE`, the epoch is unchanged and it has not expired. It does not move `last` or `epoch`, so a version 1 resolver counts it as an invalid record and agrees on everything else.
 
 ## 4. Reading the chain
 
@@ -80,5 +82,5 @@ This is library code in `qyron-crypto`. QYRON does not offer it as a service.
 Not an audit. Results of 2026-12-29 in the public repositories:
 
 - The contract tests include Solidity and TypeScript parity, and an opt-in fork test against the real registry and a real Safe owner.
-- A second resolver in Python, with its own Keccak, ABI and state code and OpenSSL for signatures, gave the same result on 924 generated histories. Both resolvers were written by the same team from the same rules, so they could share a misunderstanding.
+- A second resolver in Python, with its own Keccak, ABI and state code and OpenSSL for signatures, gave the same result on 1,174 generated histories, including `PAYMENT` records (2026-12-30). Both resolvers were written by the same team from the same rules, so they could share a misunderstanding.
 - Gas, measured on a local fork, excluding any L1 data fee: deployment 580,794; `ENROLL` 187,599; `ROTATE` 279,190.

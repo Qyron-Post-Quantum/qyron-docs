@@ -23,7 +23,7 @@
 - **Swap proposals use real funds.** An agent can propose a QYRON swap on Hookr, but only the owner's wallet can sign it. QYRON's limits (0.0002 ETH per swap, 3 approved swaps per 24 hours, 5% price impact) are checked by the gateway and the website, not by a contract. The Hookr pool contracts are third-party.
 - **Priors and x402 use real funds.** Borrowing, repaying and paying need the owner's signature each time. Priors is a third party with no independent audit known to us.
 - **A connected AI client is outside QYRON's control.** It receives no wallet key, but it can read the agent's data and place simulated trades.
-- **Agent Passport credentials enforce nothing.** They are recorded on-chain and verified off-chain. See [AGENT_PASSPORT.md](AGENT_PASSPORT.md).
+- **Agent Passport credentials enforce nothing.** They are recorded on-chain and verified off-chain. The registration page, signed payment addresses and the address check were released without an independent review. A bug in the check could report a match for a wrong address. See [AGENT_PASSPORT.md](AGENT_PASSPORT.md).
 
 ## Wallet compatibility and Option B
 

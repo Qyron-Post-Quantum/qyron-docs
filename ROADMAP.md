@@ -23,7 +23,7 @@ Statuses are factual. "Not started" items are not available and should not be re
 | Post-launch | Agents with ERC-8004 identity, bring your own agent over MCP, weekly paper-trading competition | Available, experimental (2026-12-25) |
 | Post-launch | Priors credit line and x402 payments, signed by the owner | Available with small limits (2026-12-24) |
 | Post-launch | Hookr pool data and owner-signed QYRON swap proposals | Available with small limits (2026-12-27) |
-| Post-launch | Agent Passport and ML-DSA-44 credentials for agents | Available, experimental (2026-12-29); public registration not available |
+| Post-launch | Agent Passport and ML-DSA-44 credentials for agents | Available, experimental (2026-12-29). Public registration since 2026-12-29, signed payment addresses since 2026-12-30 |
 | Post-launch | Hyperliquid testnet execution and accounting | Deferred, disabled |
 | Post-launch | Public sandbox and viewer | Deferred, disabled |
 | 2 | Hardware TEE and attestation, HyperEVM and cross-chain treasuries, stock-token trading | Not started |
