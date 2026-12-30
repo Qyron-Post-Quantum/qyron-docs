@@ -19,7 +19,7 @@ Labels used here:
 | **V1 Quantum Vault** | Dual-signature vault. The restricted factory is deployed, and so is a public factory with an immutable 0.001 ETH cap per vault |
 | **Swap proposals** | An agent proposes a QYRON swap in one Hookr pool; the owner reviews and signs it. Off by default for each agent. Limits: 0.0002 ETH per swap, 3 approved swaps per 24 hours, 5% price impact. First swap: [`0x4eff2fcd…3e500`](https://robinhoodchain.blockscout.com/tx/0x4eff2fcdb3ab1011a164b3d072136f77d40505d6e834d8d1f234bf864bf3e500) (2026-12-28) |
 | **Priors credit line and x402** | Owners with a Priors credit line can borrow and repay USDG, and pay x402 services. The owner's wallet signs every action. Priors is a third party |
-| **Passport Anchor** | On-chain log of ML-DSA-44 credentials for ERC-8004 agents, verified off-chain. Two agents registered. No public registration page. See [AGENT_PASSPORT.md](AGENT_PASSPORT.md) |
+| **Passport Anchor** | On-chain log of ML-DSA-44 credentials for ERC-8004 agents, verified off-chain. Three agents registered as of 2026-12-30, all QYRON's own. Owners can add a key and sign a payment address on `/passport`. See [AGENT_PASSPORT.md](AGENT_PASSPORT.md) |
 
 ## Experimental services (operated by QYRON, source not published)
 
