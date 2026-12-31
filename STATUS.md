@@ -1,6 +1,6 @@
 # Capability status
 
-Last updated: 2026-12-29. **QYRON V2 MVP1 is complete** and runs as a **public experimental mainnet** on Robinhood Chain (4663).
+Last updated: 2026-12-31. **QYRON V2 MVP1 is complete** and runs as a **public experimental mainnet** on Robinhood Chain (4663).
 
 Labels used here:
 - **Live:** running on mainnet with real funds. Still experimental and unaudited.
@@ -30,6 +30,7 @@ Labels used here:
 | Agents | Create an agent, register its ERC-8004 identity and connect a model provider |
 | MCP agent interface | Owners can connect their own AI client. Scope: reading, paper trading and swap proposals. It never receives a wallet key |
 | Agent Passport page and check | Public, read-only. Four separate sources, no combined score |
+| Sealed inference | Encrypted calls to a third-party model in an attested enclave (OffRouter), checked in the owner's browser. Paid from the owner's own OffRouter balance, one approved call at a time. See [SEALED_INFERENCE.md](SEALED_INFERENCE.md) |
 | Hookr data | Read-only pool data and post-quantum gate check. Figures come from Hookr |
 | Raeto intelligence | Read-only, shadow-only checks; no execution authority |
 
@@ -43,7 +44,7 @@ Labels used here:
 
 - Live or testnet exchange execution (Hyperliquid): deferred after launch, disabled.
 - Public sandbox and viewer: deferred, disabled.
-- Hardware TEE / enclave attestation: not started.
+- QYRON's own hardware TEE / enclave: not started. Sealed inference checks a third party's enclave.
 - ERC-20 token support on mainnet: disabled (`maxTokenCap = 0`).
 - Ethereum mainnet and cross-chain treasuries: not started.
 - Scanner, Attack Lab, Firewall, Migration, Developer tools: preview pages only ("Coming Soon").

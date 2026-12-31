@@ -24,9 +24,10 @@ Statuses are factual. "Not started" items are not available and should not be re
 | Post-launch | Priors credit line and x402 payments, signed by the owner | Available with small limits (2026-12-24) |
 | Post-launch | Hookr pool data and owner-signed QYRON swap proposals | Available with small limits (2026-12-27) |
 | Post-launch | Agent Passport and ML-DSA-44 credentials for agents | Available, experimental (2026-12-29). Public registration since 2026-12-29, signed payment addresses since 2026-12-30 |
+| Post-launch | Sealed inference: encrypted calls to a third-party enclave, checked in the owner's browser | Available, experimental (2026-12-30) |
 | Post-launch | Hyperliquid testnet execution and accounting | Deferred, disabled |
 | Post-launch | Public sandbox and viewer | Deferred, disabled |
-| 2 | Hardware TEE and attestation, HyperEVM and cross-chain treasuries, stock-token trading | Not started |
+| 2 | QYRON's own hardware TEE and attestation, HyperEVM and cross-chain treasuries, stock-token trading | Not started |
 | 3 | Shade confidential payments, Scanner, Attack Lab, Migration, developer ecosystem | Not started (research only for Shade) |
 
 An independent security review remains a precondition for raising caps or enabling token support.
