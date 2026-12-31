@@ -14,6 +14,7 @@ Website: https://qyronpq.xyz
 | [ARCHITECTURE.md](ARCHITECTURE.md) | System overview: owner, agent, contracts, verifier |
 | [TREASURY_PLUS.md](TREASURY_PLUS.md) | Treasury+ in detail: authority model, allowances, lifecycle |
 | [AGENT_PASSPORT.md](AGENT_PASSPORT.md) | Post-quantum credentials for ERC-8004 agents: what they show and how to check one |
+| [SEALED_INFERENCE.md](SEALED_INFERENCE.md) | Encrypted AI calls to an attested enclave: the four checks, who can see what, and limits |
 | [INTEGRATION.md](INTEGRATION.md) | Verifying deployments and reading or using Treasury+ from your own tools |
 | [SECURITY_DISCLOSURES.md](SECURITY_DISCLOSURES.md) | Risks, wallet compatibility, Option B, known limitations |
 | [ROADMAP.md](ROADMAP.md) | Milestones and what is deliberately not available yet |

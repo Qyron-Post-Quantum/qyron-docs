@@ -24,6 +24,7 @@
 - **Priors and x402 use real funds.** Borrowing, repaying and paying need the owner's signature each time. Priors is a third party with no independent audit known to us.
 - **A connected AI client is outside QYRON's control.** It receives no wallet key, but it can read the agent's data and place simulated trades.
 - **Agent Passport credentials enforce nothing.** They are recorded on-chain and verified off-chain. The registration page, signed payment addresses and the address check were released without an independent review. A bug in the check could report a match for a wrong address. See [AGENT_PASSPORT.md](AGENT_PASSPORT.md).
+- **Sealed inference depends on third parties.** It relies on Intel, NVIDIA and OffRouter's enclave software. Receipts and attestation use classical signatures. It was released without an independent review, and a bug could show a check as passed when it should not. See [SEALED_INFERENCE.md](SEALED_INFERENCE.md).
 
 ## Wallet compatibility and Option B
 
