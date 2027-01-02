@@ -42,6 +42,8 @@ Both signatures are ML-DSA-44, pure mode, empty context, over the 32-byte hash `
 
 A credential is valid for at most 365 days.
 
+**Kind 14, Raeto record seal (2027-01-01, experimental).** A record of kind 14 in the owner lane, signed by the active key, carries in `target` the keccak256 hash of one Raeto account statement file. `successor`, `successorWallet`, `expiresAt`, `rawPk` and `newSig` are empty. The resolver ignores kind 14 and counts it as a rejected record, so a seal never changes a credential, and no other use may take kind 14. A seal counts while the credential is `ACTIVE` and owner, wallet, key version, lineage and epoch are unchanged. Each statement names the hash of the one before it, so a seal covers that statement and all earlier ones. It does not show that Raeto's figures are right.
+
 ## 3. State rules
 
 1. Every accepted record moves the binding hash `last`, except `RESET_REQUEST` and `RESET_CONTEST`. Activating a reset sets it to the request's hash.
@@ -76,6 +78,7 @@ This is library code in `qyron-crypto`. QYRON does not offer it as a service.
 - Many relay records can push an agent over the resolver's limits. The result is then `UNVERIFIABLE`: safe, but unavailable.
 - An owner contract that transfers the agent inside its own mint callback leaves misleading registry logs. That agent stays `UNVERIFIABLE` until its wallet is set again.
 - A past registry upgrade that was later reverted is not detected.
+- Key management pages and the Raeto record seal were released on 2027-01-01 without an independent review. Ending a key cannot be undone, and a bug could show a seal that should not count. The reader for seals is not in `qyron-crypto` yet.
 
 ## 7. Internal testing
 

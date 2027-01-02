@@ -59,7 +59,25 @@ Open `https://qyronpq.xyz/passport?agent=<number>` with the wallet that owns the
 
 - The key never leaves your device. QYRON cannot restore it or its password.
 - Wallets with account code, such as a Safe or an EIP-7702 delegation, are refused.
-- There is no page yet to renew, replace, pause or revoke a key.
+- To renew, replace, pause or end the key later, see the next section.
+
+## Manage a key
+
+Since 2027-01-01 the same page lets the owner:
+
+| Action | What it does |
+|---|---|
+| Freeze, unfreeze | Stops the credential until it is unfrozen |
+| Replace | Puts a new key in place of the current one |
+| Renew | Sets a later expiry, at most 365 days |
+| End for good | Ends the credential. **Cannot be undone** |
+| Confirm a new agent wallet | Accepts a wallet the owner changed on the registry |
+| Request or cancel a reset | Starts a new key after 30 days, for example after the key file is lost, or cancels that request |
+
+- Ending a key and cancelling a reset are signed by the key alone, so they can be sent from any wallet and still work when the owner wallet is lost or stolen.
+- A lost key file cannot be restored. The only way back is a reset, which takes 30 days and stays marked on the passport.
+- Endorsing a sale to a named buyer and objecting to a reset have no page.
+- Released without an independent review.
 
 ## Signed payment address
 
@@ -85,7 +103,58 @@ curl -s https://api.qyronpq.xyz/public/passport/check \
 
 First real record (2026-12-30, agent #28725, block 149634464): [`0xac425c33…30c6d`](https://robinhoodchain.blockscout.com/tx/0xac425c336ead23709273fb867a0580ff7159d6943f02cbabdb0e07079db30c6d).
 
+Example with a Hookr income door (2027-01-01, agent #28777): the owner made an income door for the agent in Hookr's app and signed that door as the payment address: [`0x9b5c2914…382ba`](https://robinhoodchain.blockscout.com/tx/0x9b5c291495b671a51a3951911e9b97fc51d8497ba572f26bd84c393124b382ba). A test payment of 1 USDG from the owner's own wallet then went through the door; 0.95 USDG reached the agent's income token and 0.05 USDG (5%) went to Hookr: [`0x6382dd64…5f78d`](https://robinhoodchain.blockscout.com/tx/0x6382dd64d452dad9e508f1d05595328e18f392f83d764868709e25c385b5f78d). The door and the income token are Hookr's contracts. QYRON has not audited them, and the income token is not the $QYRON token.
+
 The idea was inspired by the draft [ERC-8373](https://eips.ethereum.org/EIPS/eip-8373). This is QYRON's own format, not an implementation of that draft.
+
+## Check before you pay
+
+Since 2027-01-02 the passport page has a box "Check before you pay". Enter the address and the amount in USD you were given, and it gives one answer from three checks:
+
+| Check | Source | Question |
+|---|---|---|
+| Post-quantum passport | QYRON | Does the current owner have an active key for this agent? |
+| Payment address | QYRON | Is this the address the owner signed? |
+| Amount | Raeto | Is it within the amount Raeto suggests and signs for this agent? |
+
+```sh
+curl -s -X POST https://api.qyronpq.xyz/public/passport/pay-check \
+  -H 'content-type: application/json' \
+  -d '{"agent": "28725", "pay_to": "0x000000000000000000000000000000000000dEaD", "amount_usd": "0.50"}'
+```
+
+| `result` | Meaning |
+|---|---|
+| `match` | All three checks passed |
+| `stop` | At least one check says stop. Do not pay before the owner has confirmed it another way |
+| `unknown` | Not everything could be confirmed. It is not a sign of fraud, and it is not a match |
+
+- The call above answers `stop`: the owner of agent #28725 signed a different address.
+- **No agent with a passport gets `match` today**, because Raeto suggests no amount for them yet. New agents start there.
+- Hookr's Agent gate is shown under `context` for information. It never changes the result.
+- QYRON does not send, approve or block a payment, and the answer is not a trust score.
+- The first call for an agent can take about 10 seconds. Released without an independent review.
+
+## Seal a Raeto record
+
+Since 2027-01-01 the owner of an agent with an active key can sign the agent's newest Raeto account statement with that key. The passport then shows "Sealed up to statement #N of M".
+
+- Each statement names the hash of the one before it, so one seal covers that statement and all earlier ones. The browser checks every file, its hash and the chain from statement 1.
+- A seal ends with any change of owner, wallet or key, a freeze or a reset. A renewal in time does not end it.
+- **It does not show** that Raeto's figures are right or that the agent is honest. It shows that the owner signed this record with the post-quantum key.
+- The seal is recorded on-chain and checked off-chain. It never changes the passport itself.
+- Statements Raeto has corrected cannot be read yet.
+
+First real seal (2027-01-01, agent #28777, statement #6): [`0x7c3a18e0…6cbf3`](https://robinhoodchain.blockscout.com/tx/0x7c3a18e0257bc281caee4b7a2f14c801c0ef4726c6f8c42a9c7bcffae4f6cbf3).
+
+## The check as a paid call through Raeto Pay
+
+The free check above stays free. Since 2027-01-01 agents that pay through Raeto can also buy the same answer for $0.01 a call at `POST https://api.qyronpq.xyz/public/raeto/passport-check`.
+
+- An unpaid call gets HTTP 402 with the price. A paid call is charged only for an answer of yes or no; wrong input, a busy gateway and `unknown` cost nothing.
+- Both the free and the paid answer carry `raeto_record`: whether the owner sealed the agent's Raeto record, and up to which statement.
+- The tool was sent to Raeto's tool list and waits for Raeto's review. It is not listed there yet.
+- The only payments so far are two tests from QYRON's own Raeto account. Raeto is a third party and keeps a fee.
 
 ## Raeto's suggested limit
 

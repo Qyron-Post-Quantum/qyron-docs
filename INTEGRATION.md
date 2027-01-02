@@ -70,6 +70,16 @@ curl -s https://api.qyronpq.xyz/public/passport/check \
 
 Never treat `unknown` as `no`. The answer is not a trust score and does not approve a payment. Fields, limits and a way to check without QYRON's servers: [AGENT_PASSPORT.md](AGENT_PASSPORT.md).
 
+Before paying an agent, one more free call checks the address and the amount you were given. It answers `match`, `stop` or `unknown`, and only `match` is a match:
+
+```sh
+curl -s -X POST https://api.qyronpq.xyz/public/passport/pay-check \
+  -H 'content-type: application/json' \
+  -d '{"agent": "28725", "pay_to": "0x000000000000000000000000000000000000dEaD", "amount_usd": "0.50"}'
+```
+
+Agents that pay through Raeto can buy the first check for $0.01 a call at `/public/raeto/passport-check` (HTTP 402 with the price when unpaid).
+
 ## 6. Not available publicly
 
-The QYRON gateway (Guard, Sentinel, Radar, MCP agent interface, paper trading, swap proposals) is a hosted, experimental service. Its source is not published. Apart from the passport check above, its APIs are not documented. All of it may change without notice.
+The QYRON gateway (Guard, Sentinel, Radar, MCP agent interface, paper trading, swap proposals) is a hosted, experimental service. Its source is not published. Apart from the passport checks above, its APIs are not documented. All of it may change without notice.
